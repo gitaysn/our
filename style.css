@@ -2200,3 +2200,13 @@ body.restore-page #nextPage {
     color: #68745c;
     border-color: #c5ceb7;
 }
+
+@media (max-width: 600px) {
+    .description {
+        width: 100%;
+        text-align: center;
+        margin-left: auto;
+        margin-right: auto;
+        box-sizing: border-box;
+    }
+}
