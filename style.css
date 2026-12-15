@@ -2174,3 +2174,29 @@ body.restore-page #nextPage {
         aspect-ratio: 3 / 4;
     }
 }
+
+/* ANIMASI SECTION 5 */
+.video-section.show .section-subtitle {
+    animation: fadeUp 0.8s ease both;
+}
+
+.video-section.show .video-content h2 {
+    animation: fadeUp 0.9s ease 0.15s both;
+}
+
+.video-section.show .video-content p:not(.section-subtitle) {
+    animation: fadeUp 0.9s ease 0.3s both;
+}
+
+.video-section.show #finalVideo {
+    animation: fadeUp 1s ease 0.45s both;
+}
+
+/* SENSOR AKTIF */
+#enableMotion:disabled {
+    opacity: 0.8;
+    cursor: default;
+    background: #dfe3d4;
+    color: #68745c;
+    border-color: #c5ceb7;
+}

@@ -111,26 +111,16 @@ localStorage.removeItem("lastPage");
 
     // ANIMASI SHAKE BOTOL
     function shakeBottle() {
+    bottle.classList.remove("shaking");
+
+    void bottle.offsetWidth;
+
+    bottle.classList.add("shaking");
+
+    setTimeout(function () {
         bottle.classList.remove("shaking");
-        void bottle.offsetWidth;
-        bottle.classList.add("shaking");
-
-        setTimeout(function () {
-            bottle.classList.remove("shaking");
-        }, 600);
-
-        const papers = bottle.querySelectorAll(".paper");
-
-        papers.forEach(function (paper) {
-            const randomX = Math.floor(Math.random() * 115) - 35;
-            const randomY = Math.floor(Math.random() * 100) - 20;
-            const randomRotate = Math.floor(Math.random() * 180) - 90;
-
-            paper.style.left = `${randomX}px`;
-            paper.style.bottom = `${randomY}px`;
-            paper.style.transform = `rotate(${randomRotate}deg)`;
-        });
-    }
+    }, 600);
+}
 
     const notePopup = document.getElementById("notePopup");
     const noteText = document.getElementById("noteText");
@@ -139,8 +129,7 @@ localStorage.removeItem("lastPage");
 
     function showNote() {
         if (noteIndex >= notes.length) {
-            bottleHint.textContent = "That's all for now ♡";
-            return;
+            noteIndex = 0;
         }
 
         shakeBottle();
@@ -180,42 +169,52 @@ localStorage.removeItem("lastPage");
     }
 
     // Sensor gerak untuk HP
-    if (enableMotion) {
-        enableMotion.addEventListener("click", async function () {
-            if (typeof DeviceMotionEvent !== "undefined" &&
-                typeof DeviceMotionEvent.requestPermission === "function") {
+    let motionActivated = false;
+let lastShake = 0;
 
-                const permission = await DeviceMotionEvent.requestPermission();
+if (enableMotion) {
+    enableMotion.addEventListener("click", async function () {
 
-                if (permission !== "granted") {
-                    bottleHint.textContent = "Sensor belum diizinkan.";
-                    return;
-                }
+        if (motionActivated) return;
+
+        if (
+            typeof DeviceMotionEvent !== "undefined" &&
+            typeof DeviceMotionEvent.requestPermission === "function"
+        ) {
+            const permission = await DeviceMotionEvent.requestPermission();
+
+            if (permission !== "granted") {
+                bottleHint.textContent = "Sensor belum diizinkan.";
+                return;
             }
+        }
 
-            bottleHint.textContent = "Shake your phone ♡";
+        motionActivated = true;
 
-            let lastShake = 0;
+        enableMotion.textContent = "✓ Motion Sensor Active";
+        enableMotion.disabled = true;
 
-            window.addEventListener("devicemotion", function (event) {
-                const acc = event.accelerationIncludingGravity;
+        bottleHint.textContent = "Sensor aktif! Shake your phone ♡";
 
-                if (!acc) return;
+        window.addEventListener("devicemotion", function (event) {
+            const acc = event.accelerationIncludingGravity;
 
-                const movement =
-                    Math.abs(acc.x || 0) +
-                    Math.abs(acc.y || 0) +
-                    Math.abs(acc.z || 0);
+            if (!acc) return;
 
-                const now = Date.now();
+            const movement =
+                Math.abs(acc.x || 0) +
+                Math.abs(acc.y || 0) +
+                Math.abs(acc.z || 0);
 
-                if (movement > 25 && now - lastShake > 1200) {
-                    showNote();
-                    lastShake = now;
-                }
-            });
+            const now = Date.now();
+
+            if (movement > 25 && now - lastShake > 1200) {
+                showNote();
+                lastShake = now;
+            }
         });
-    }
+    });
+}
 
 // KEMBALI DARI SECTION 4 KE BOTOL
 if (backBottle && nextPage && bottlePage) {
