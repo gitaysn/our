@@ -30,6 +30,13 @@ localStorage.removeItem("lastPage");
         envelope.addEventListener("click", function () {
             savePage("letter");
 
+            // MULAI BACKGROUND INSTRUMENTAL
+            backgroundMusic.dataset.started = "true";
+            backgroundMusic.volume = 0.35;
+            backgroundMusic.play().catch(error => {
+                console.log("Background music gagal diputar:", error);
+            });
+
             envelope.classList.add("open");
 
             setTimeout(function () {
@@ -472,3 +479,45 @@ if (backVideo && videoSection && nextPage) {
         }, 500);
     });
 }
+
+const backgroundMusic = document.getElementById("backgroundMusic");
+
+const playlistAudios = [
+    document.getElementById("audioPlayer"),
+    document.getElementById("audioPlayer2"),
+    document.getElementById("audioPlayer3")
+];
+
+const foregroundAudios = [
+    ...playlistAudios,
+    document.getElementById("finalVideo")
+];
+
+function syncBackgroundMusic() {
+    const isOtherAudioPlaying = foregroundAudios.some(audio =>
+        audio && !audio.paused && !audio.ended
+    );
+
+    if (isOtherAudioPlaying) {
+        backgroundMusic.pause();
+    } else if (backgroundMusic.dataset.started === "true") {
+        backgroundMusic.play().catch(error => {
+            console.log("Background music gagal diputar:", error);
+        });
+    }
+}
+
+// Pantau playlist dan video
+foregroundAudios.forEach(audio => {
+    if (!audio) return;
+
+    audio.addEventListener("play", syncBackgroundMusic);
+
+    audio.addEventListener("pause", () => {
+        setTimeout(syncBackgroundMusic, 100);
+    });
+
+    audio.addEventListener("ended", () => {
+        setTimeout(syncBackgroundMusic, 100);
+    });
+});

@@ -2245,3 +2245,11 @@ body.restore-page #nextPage {
         margin-right: auto;
     }
 }
+
+@media (max-width: 600px) {
+    .opening {
+        align-items: center;
+        padding-bottom: 70px;
+        box-sizing: border-box;
+    }
+}
