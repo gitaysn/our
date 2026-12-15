@@ -1,0 +1,375 @@
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>our</title>
+
+    <!-- LOAD GOOGLE FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=Nunito:wght@400;500;600;700;800&display=block" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+
+<body>
+
+    <main class="opening">
+
+        <!-- Dekorasi -->
+        <div class="decoration flower flower-one">✿</div>
+        <div class="decoration flower flower-two">✿</div>
+        <div class="decoration star star-one">✧</div>
+        <div class="decoration star star-two">✦</div>
+
+        <div class="floating-heart heart-one">♡</div>
+        <div class="floating-heart heart-two">♡</div>
+
+        <!-- Konten utama -->
+        <div class="content">
+
+            <h1>
+                I have something for you!
+            </h1>
+
+            <p class="description">
+                Ada banyak hal yang terjadi tahun ini,
+                tapi salah satu bagian terbaiknya adalah ketemu kamu.
+            </p>
+
+            <div class="envelope-wrapper" id="openButton">
+
+            <div class="envelope">
+                <div class="envelope-back"></div>
+
+                <div class="letter">
+                    <span>for you ♡</span>
+                </div>
+
+                <div class="envelope-front"></div>
+                <div class="envelope-flap"></div>
+
+                <div class="heart-seal">♥</div>
+            </div>
+
+            <p class="envelope-text">klik amplopnya ya!</p>
+
+        </div>
+
+        </div>
+
+    </main>
+
+    <!-- Halaman surat -->
+    <section class="letter-page" id="letterPage">
+
+        <div class="paper-decoration">
+            <span class="deco-flower flower-left">✿</span>
+            <span class="deco-flower flower-right">✿</span>
+            <span class="deco-heart">♡</span>
+        </div>
+
+        <div class="letter-content">
+            <p class="letter-subtitle">A LITTLE LETTER FOR YOU ♡</p>
+
+            <h2>Hai, Jundi!</h2>
+
+            <p>
+                Sebelum tahun ini selesai, ada sesuatu
+                yang pengen aku sampaikan ke kamu.
+            </p>
+
+            <p>
+                Makasih ya udah jadi bagian dari hidup aku selama sembilan bulan terakhir.
+                Makasih buat semua waktu, perhatian, kesabaran, dan hal-hal kecil yang
+                mungkin kelihatannya sederhana, tapi berarti banyak buat aku.
+                Aku seneng bisa kenal kamu, bisa sayang sama kamu.
+            </p>
+
+            <p>
+                Mungkin aku nggak selalu bisa nunjukin atau ngomongin itu setiap saat,
+                tapi aku harap kamu nggak pernah ragu sama perasaan aku.
+                Aku juga tahu hubungan kita nggak selalu sempurna. Ada kalanya kita beda 
+                pendapat, salah paham, atau punya hari yang nggak begitu baik. 
+                Tapi aku harap kita bisa terus belajar buat saling ngerti, saling dengerin, 
+                dan nggak gampang nyerah satu sama lain.
+            </p>
+
+            <p>
+                Ke depannya, aku pengen kita masih terus bareng. Masih banyak tempat
+                yang pengen aku datengin sama kamu, banyak hal yang pengen aku coba sama kamu,
+                dan banyak cerita yang pengen aku bagi sama kamu. Aku berharap kita
+                bisa terus tumbuh bareng, saling dukung, dan tetap jadi tempat pulang
+                satu sama lain.
+            </p>
+
+            <p class="letter-closing">
+                With love, agita 
+            </p>
+
+            <button class="next-button" id="nextSection">
+                see more <span>→</span>
+            </button>
+        </div>
+
+    </section>
+
+    
+<!-- SECTION 3: BOTTLE WISHES -->
+<section class="bottle-page" id="bottlePage">
+
+     <button class="back-icon" id="backLetter" aria-label="Kembali ke surat">
+        <svg viewBox="0 0 24 24" width="26" height="26">
+            <path d="M15 18L9 12L15 6"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"/>
+        </svg>
+    </button>
+
+    <div class="bottle-content">
+
+        <p class="bottle-subtitle">A FEW WORDS FOR YOU</p>
+
+        <h2>Little wishes in a bottle.</h2>
+
+        <p class="bottle-description">
+            Ada beberapa pesan kecil yang pengen aku kasih ke kamu.
+            Coba goyangin HP kamu buat buka satu per satu.
+        </p>
+
+        <div class="bottle-wrapper" id="bottle">
+
+        <div class="bottle-cork"></div>
+        <div class="bottle-rim"></div>
+        <div class="bottle-neck"></div>
+
+        <div class="bottle-glass">
+            <div class="bottle-shine"></div>
+
+            <div class="bottle-notes">
+                <span class="paper p1"></span>
+                <span class="paper p2"></span>
+                <span class="paper p3"></span>
+                <span class="paper p4"></span>
+                <span class="paper p5"></span>
+                <span class="paper p6"></span>
+                <span class="paper p7"></span>
+                <span class="paper p8"></span>
+                <span class="paper p9"></span>
+                <span class="paper p10"></span>
+            </div>
+        </div>
+
+    </div>
+
+        <button id="enableMotion">
+            Aktifkan sensor gerak
+        </button>
+
+        <p class="bottle-hint" id="bottleHint">
+            Shake your phone ♡
+        </p>
+
+        <button class="next-button bottle-next" id="nextBottle">
+            See More →
+        </button>
+
+        <div class="note-popup" id="notePopup">
+            <div class="note-paper">
+                <button class="close-note" id="closeNote">×</button>
+                <span class="note-decoration">♡</span>
+                <p id="noteText"></p>
+                <span class="note-number" id="noteNumber"></span>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SECTION 4: LITTLE THINGS -->
+<section id="nextPage" class="next-page">
+    <button class="back-icon" id="backBottle" aria-label="Kembali ke botol">
+        <svg viewBox="0 0 24 24" width="26" height="26">
+            <path d="M15 18L9 12L15 6"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"/>
+        </svg>
+    </button>
+    <div class="random-content">
+
+        <!-- HEADER -->
+        <header class="section-header">
+            <p class="section-subtitle">A COLLECTION OF LITTLE THINGS</p>
+            <h2>Little Things</h2>
+            <p class="section-description">
+                Beberapa hal kecil yang pengen aku simpan di sini.
+            </p>
+        </header>
+
+        <!-- PHOTO GALLERY -->
+        <div class="random-section">
+            <div class="section-heading">
+                <h3>Our Moments</h3>
+                <p>Beberapa potongan waktu yang pernah kita lewatin.</p>
+            </div>
+
+            <div class="photo-gallery">
+
+                <div class="photo-card">
+                    <img src="images/foto1.jpeg" alt="Our moment 1">
+                    <p>14/02/26</p>
+                </div>
+
+                <div class="photo-card">
+                    <img src="images/foto2.jpeg" alt="Our moment 2">
+                    <p>25/03/26</p>
+                </div>
+
+                <div class="photo-card">
+                    <video class="video-right" autoplay muted loop playsinline>
+                        <source src="images/foto3.mp4" type="video/mp4">
+                    </video>
+                    <p>09/05/26</p>
+                </div>
+
+                <div class="photo-card">
+                    <img src="images/foto4.jpeg" alt="Our moment 4">
+                    <p>25/10/26</p>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- PLACES -->
+        <div class="random-section">
+            <div class="section-heading">
+                <h3>Places We Remember</h3>
+                <p>Tempat-tempat yang pernah jadi bagian dari kita.</p>
+            </div>
+
+            <div id="memoryMap" class="map-container"></div>
+        </div>
+
+        <!-- PLAYLIST -->
+        <div class="random-section">
+            <div class="section-heading">
+                <h3>Songs That Remind Me of You</h3>
+                <p>Kumpulan lagu yang pengen aku masukin ke sini karena setiap dengernya selalu ada aja hal yang bikin aku inget kamu.</p>
+            </div>
+
+            <div class="song-list">
+
+                <div class="song-card">
+                    <div class="song-number">01</div>
+
+                    <span class="music-icon">♫</span>
+
+                    <div class="song-info">
+                        <h4>Berhasil</h4>
+                        <p>Perunggu</p>
+                    </div>
+
+                    <button class="play-song" id="playSong">▶ Play</button>
+                </div>
+
+                <audio id="audioPlayer" preload="metadata">
+                    <source src="music/Berhasil.mp3" type="audio/mpeg">
+                </audio>
+
+                <div class="song-card">
+                    <div class="song-number">02</div>
+
+                        <span class="music-icon">♫</span>
+
+                    <div class="song-info">
+                        <h4>you!</h4>
+                        <p>LANY</p>
+                    </div>
+
+                    <button class="play-song" id="playSong2">▶ Play</button>
+                </div>
+
+                <audio id="audioPlayer2" preload="metadata">
+                    <source src="music/you.mp3" type="audio/mpeg">
+                </audio>
+
+                <div class="song-card">
+                    <div class="song-number">03</div>
+
+                        <span class="music-icon">♫</span>
+
+                    <div class="song-info">
+                        <h4>Jangan Cintai Aku<br>Apa Adanya</h4>
+                        <p>Tulus</p>
+                    </div>
+
+                    <button class="play-song" id="playSong3">▶ Play</button>
+                </div>
+
+                <audio id="audioPlayer3" preload="metadata">
+                    <source src="music/tulus.mp3" type="audio/mpeg">
+                </audio>
+
+            </div>
+        </div>
+    </div>
+        <div class="playlist-next">
+    <p>Udah selesai dengerin?</p>
+
+    <button type="button" id="goToVideo">
+        Klik here
+        <span>→</span>
+    </button>
+</div>
+</section>
+
+
+<!-- SECTION 5 - FINAL VIDEO -->
+<section class="video-section" id="videoSection">
+
+    <button class="back-icon" id="backVideo" aria-label="Kembali">
+        <svg viewBox="0 0 24 24" width="26" height="26">
+            <path d="M15 18L9 12L15 6"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"/>
+        </svg>
+    </button>
+
+    <div class="video-content">
+        <p class="section-subtitle">ONE LAST THING</p>
+        <h2>Our Little Film</h2>
+        <p>Some moments are worth watching over and over again.</p>
+
+        <video id="finalVideo" controls autoplay muted playsinline>
+            <source src="video/kita.mp4" type="video/mp4">
+        </video>
+    </div>
+
+</section>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>

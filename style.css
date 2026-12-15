@@ -1,0 +1,2176 @@
+/* Reset bawaan browser */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-family: 'Nunito', sans-serif;
+    font-synthesis: none;
+}
+
+/* Tampilan dasar halaman */
+body {
+    background-color: #f3f0e6;
+    color: #45483b;
+    font-family: 'Nunito', sans-serif;
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+/* Judul utama */
+h1 {
+    font-size: 42px;
+    margin-bottom: 15px;
+    color: #59634a;
+}
+
+/* Tulisan kecil di bawah judul */
+p {
+    font-size: 16px;
+    color: #817b6b;
+}
+
+
+/* Konten utama */
+.content {
+    position: relative;
+    z-index: 2;
+    animation: fadeUp 1.2s ease;
+}
+
+/* Tombol */
+button {
+    border: 1px solid #8b9473;
+    background-color: #687454;
+    color: #fffdf5;
+    padding: 15px 28px;
+    border-radius: 50px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s ease;
+    margin-top: 10px;
+    box-shadow: 0 6px 15px #68745430;
+}
+
+button span {
+    margin-left: 5px;
+}
+
+button:hover {
+    background-color: #818c68;
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 0 10px 20px #68745440;
+}
+
+/* Tulisan bawah */
+.footer-text {
+    font-size: 11px;
+    color: #aaa28e;
+    margin-top: 25px;
+    font-style: italic;
+}
+
+/* Dekorasi */
+.decoration {
+    position: absolute;
+    color: #a3a889;
+    animation: float 4s ease-in-out infinite;
+}
+
+.flower {
+    font-size: 45px;
+}
+
+.flower-one {
+    top: 15%;
+    left: 15%;
+}
+
+.flower-two {
+    bottom: 15%;
+    right: 15%;
+    animation-delay: 1s;
+}
+
+.star {
+    font-size: 30px;
+    color: #b6a77f;
+}
+
+.star-one {
+    top: 25%;
+    right: 25%;
+}
+
+.star-two {
+    bottom: 25%;
+    left: 23%;
+    animation-delay: 1.5s;
+}
+
+.floating-heart {
+    position: absolute;
+    color: #b88e7b;
+    font-size: 28px;
+    animation: float 3s ease-in-out infinite;
+}
+
+.heart-one {
+    top: 35%;
+    left: 25%;
+}
+
+.heart-two {
+    bottom: 35%;
+    right: 25%;
+    animation-delay: 1s;
+}
+
+/* Animasi */
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsif HP */
+@media (max-width: 600px) {
+    .flower-one {
+        left: 5%;
+    }
+
+    .flower-two {
+        right: 5%;
+    }
+
+    .heart-one {
+        left: 8%;
+    }
+
+    .heart-two {
+        right: 8%;
+    }
+}
+
+
+/* Area amplop */
+.envelope-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 65px;
+    cursor: pointer;
+    animation: envelopeFloat 3s ease-in-out infinite;
+    position: relative;
+    z-index: 2;
+}
+
+.envelope {
+    position: relative;
+    width: 180px;
+    height: 115px;
+    background: #c9a88c;
+    border-radius: 5px;
+    box-shadow: 0 12px 25px #79634b30;
+}
+
+/* Belakang amplop */
+.envelope-back {
+    position: absolute;
+    inset: 0;
+    background: #d8bea5;
+    border-radius: 5px;
+    z-index: 1;
+}
+
+/* Kertas di dalam amplop */
+.letter {
+    position: absolute;
+    width: 145px;
+    height: 90px;
+    background: #fffaf0;
+    left: 18px;
+    bottom: 5px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    color: #8b745e;
+    font-family: Georgia, serif;
+    font-size: 13px;
+
+    z-index: 2;
+    transition: transform 0.7s ease;
+}
+
+/* Bagian depan amplop */
+.envelope-front {
+    position: absolute;
+    inset: 0;
+    background: #b99275;
+    clip-path: polygon(
+        0 0,
+        50% 58%,
+        100% 0,
+        100% 100%,
+        0 100%
+    );
+    border-radius: 5px;
+    z-index: 3;
+}
+
+/* Tutup amplop */
+.envelope-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 65%;
+
+    background: #d3b398;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+
+    transform-origin: top;
+    transition: transform 0.6s ease;
+    z-index: 4;
+}
+
+/* Segel hati */
+.heart-seal {
+    position: absolute;
+    top: 43px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    color: #fff3e5;
+    background: #9b7562;
+    width: 27px;
+    height: 27px;
+    border-radius: 50%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size: 13px;
+    z-index: 5;
+    transition: opacity 0.3s ease;
+}
+
+/* Tulisan di bawah amplop */
+.envelope-text {
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    color: #938875;
+    margin-top: 17px;
+    animation: textPulse 2s infinite;
+}
+
+/* Animasi melayang */
+@keyframes envelopeFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+@keyframes textPulse {
+    0%, 100% {
+        opacity: 0.6;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+/* Kondisi saat amplop dibuka */
+.envelope-wrapper.open {
+    animation-play-state: paused;
+}
+
+.envelope-wrapper.open .envelope-flap {
+    transform: rotateX(180deg);
+}
+
+/* Kertas tetap diam di dalam amplop */
+.envelope-wrapper.open .letter {
+    transform: translateY(0);
+}
+
+.envelope-wrapper.open .heart-seal {
+    opacity: 0;
+}
+
+/* Halaman surat */
+.letter-page {
+    position: fixed;
+    inset: 0;
+    min-height: 100vh;
+    background-color: #f3f0e6;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 30px;
+    z-index: 10;
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(30px);
+
+    transition: all 0.8s ease;
+}
+
+/* Saat halaman surat muncul */
+.letter-page.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.letter-content {
+    max-width: 500px;
+    text-align: center;
+    animation: fadeUp 1s ease;
+}
+
+.letter-subtitle {
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: #929477;
+    margin-bottom: 25px;
+}
+
+.letter-content h2 {
+    font-size: 45px;
+    color: #59634a;
+    margin-bottom: 25px;
+}
+
+.letter-content p {
+    color: #817b6b;
+    font-size: 15px;
+    line-height: 1.9;
+    margin-bottom: 20px;
+}
+
+.letter-content .letter-closing {
+    color: #9b7562;
+    font-style: italic;
+    margin-top: 35px;
+}
+
+
+.letter-page {
+    overflow-y: auto;
+}
+
+.letter-content {
+    width: 100%;
+    max-width: 650px;
+    margin: auto;
+    padding: 50px 10px;
+}
+
+.letter-body {
+    text-align: left;
+    margin-top: 30px;
+}
+
+.letter-body p {
+    color: #706d5e;
+    font-family: Georgia, serif;
+    font-size: 15px;
+    line-height: 2;
+    margin-bottom: 22px;
+}
+
+.letter-content h2 {
+    font-size: 42px;
+    color: #59634a;
+}
+
+.letter-closing {
+    text-align: right;
+    font-style: italic;
+    color: #9b7562;
+    margin-top: 35px;
+}
+
+@media (max-width: 600px) {
+    .letter-content {
+        padding: 45px 8px;
+    }
+
+    .letter-body p {
+        font-size: 14px;
+        line-height: 1.9;
+    }
+
+    .letter-content h2 {
+        font-size: 34px;
+    }
+}
+
+
+/* Tampilan surat */
+.letter-content {
+    width: 100%;
+    max-width: 650px;
+    margin: auto;
+    padding: 45px 35px;
+}
+
+/* Judul surat */
+.letter-content h2 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 48px;
+    color: #59634a;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* Isi surat */
+.letter-body {
+    text-align: justify;
+    text-align-last: left;
+}
+
+.letter-body p {
+    font-family: 'Nunito', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 2;
+    color: #625d50;
+    margin-bottom: 20px;
+}
+
+/* Subjudul */
+.letter-subtitle {
+    font-family: 'Nunito', sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-align: center;
+    color: #929477;
+    margin-bottom: 15px;
+}
+
+/* Penutup */
+.letter-content .letter-closing {
+    font-family: 'Dancing Script', cursive;
+    font-size: 28px;
+    text-align: right;
+    color: #9b7562;
+    margin-top: 30px;
+}
+
+/* Tampilan HP */
+@media (max-width: 600px) {
+    .letter-content {
+        padding: 35px 22px;
+    }
+
+    .letter-content h2 {
+        font-size: 40px;
+    }
+
+    .letter-body p {
+        font-size: 14px;
+        line-height: 1.9;
+    }
+}
+
+
+/* HALAMAN SURAT */
+.letter-page {
+    position: fixed;
+    inset: 0;
+    min-height: 100vh;
+    background: #e9e7d9;
+    display: block;
+    overflow-y: auto;
+    padding: 55px 20px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.letter-page.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* KERTAS SURAT */
+.letter-content {
+    position: relative;
+    width: 100%;
+    max-width: 760px;
+    min-height: 650px;
+    margin: 0 auto;
+    padding: 65px 75px;
+    background: #fffdf5;
+    border: 1px solid #e8dfcb;
+    border-radius: 4px;
+    box-shadow: 0 15px 40px #665d4930;
+    text-align: left;
+
+    animation: paperAppear 1s ease both;
+}
+
+/* Garis dekorasi kertas */
+.letter-content::before {
+    content: "";
+    position: absolute;
+    top: 18px;
+    left: 18px;
+    right: 18px;
+    bottom: 18px;
+    border: 1px solid #e8e2d2;
+    pointer-events: none;
+}
+
+/* JUDUL */
+.letter-content h2 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 48px;
+    color: #59634a;
+    text-align: left;
+    margin-bottom: 30px;
+}
+
+/* SUBJUDUL */
+.letter-subtitle {
+    font-family: 'Nunito', sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-align: left;
+    color: #a18d70;
+    margin-bottom: 18px;
+}
+
+/* ISI SURAT */
+.letter-body {
+    width: 100%;
+    max-width: 100%;
+    text-align: justify;
+}
+
+.letter-body p {
+    font-family: 'Nunito', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 2;
+    color: #625d50;
+
+    text-align: justify !important;
+    text-align-last: left;
+    text-justify: inter-word;
+
+    margin-bottom: 23px;
+}
+
+/* PENUTUP */
+.letter-content .letter-closing {
+    font-family: 'Dancing Script', cursive;
+    font-size: 30px;
+    text-align: right;
+    color: #9b7562;
+    margin-top: 35px;
+}
+
+/* DEKORASI BUNGA */
+.paper-decoration {
+    position: absolute;
+    width: 100%;
+    left: 0;
+    top: 0;
+    pointer-events: none;
+}
+
+.deco-flower {
+    position: fixed;
+    color: #a2a787;
+    font-size: 35px;
+    animation: flowerFloat 4s ease-in-out infinite;
+}
+
+.flower-left {
+    top: 30px;
+    left: 35px;
+}
+
+.flower-right {
+    bottom: 30px;
+    right: 35px;
+    animation-delay: 1.5s;
+}
+
+.deco-heart {
+    position: fixed;
+    top: 50%;
+    right: 35px;
+    font-size: 35px;
+    color: #b98d7a;
+    animation: heartBeat 2s infinite;
+}
+
+/* ANIMASI KERTAS */
+@keyframes paperAppear {
+    from {
+        opacity: 0;
+        transform: translateY(35px) rotate(-1deg);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) rotate(0);
+    }
+}
+
+@keyframes flowerFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(0);
+    }
+
+    50% {
+        transform: translateY(-10px) rotate(12deg);
+    }
+}
+
+@keyframes heartBeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+/* TAMPILAN HP */
+@media (max-width: 600px) {
+    .letter-page {
+        padding: 25px 12px;
+    }
+
+    .letter-content {
+        padding: 45px 28px;
+        min-height: auto;
+    }
+
+    .letter-content h2 {
+        font-size: 40px;
+    }
+
+    .letter-body p {
+        font-size: 14px;
+        line-height: 1.9;
+    }
+
+    .deco-flower {
+        font-size: 24px;
+    }
+
+    .flower-left {
+        left: 8px;
+        top: 10px;
+    }
+
+    .flower-right {
+        right: 8px;
+        bottom: 10px;
+    }
+
+    .deco-heart {
+        display: none;
+    }
+}
+
+.next-button {
+    display: block;
+    margin: 30px 0 0 auto;
+    padding: 8px 15px;
+
+    border: 1px solid #c9c5b3;
+    border-radius: 20px;
+
+    background: transparent;
+    color: #687454;
+
+    font-family: 'Nunito', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.next-button:hover {
+    background: #687454;
+    color: #fffdf5;
+    transform: translateX(4px);
+}
+
+/* Perbaikan posisi halaman opening di HP */
+@media (max-width: 600px) {
+
+    .opening {
+        min-height: 100svh;
+        padding: 45px 25px 30px;
+        align-items: center;
+    }
+
+    .content {
+        width: 100%;
+        padding-top: 35px;
+    }
+
+    .description {
+        max-width: 320px;
+        line-height: 1.8;
+        margin-bottom: 0;
+    }
+
+    .envelope-wrapper {
+        margin-top: 85px;
+    }
+
+}
+
+
+/* =====================================
+   SECTION 3 - BOTTLE WISHES
+===================================== */
+
+.bottle-page {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    min-height: 100vh;
+    overflow-y: auto;
+    padding: 55px 20px;
+    background: #e9e7d9;
+    z-index: 11;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transform: translateY(25px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.bottle-page.show {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+.bottle-content {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.bottle-subtitle {
+    font-family: 'Nunito', sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: #a18d70;
+    margin-bottom: 15px;
+}
+
+.bottle-content h2 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 45px;
+    color: #59634a;
+    margin-bottom: 18px;
+}
+
+.bottle-description {
+    max-width: 390px;
+    margin: 0 auto;
+    font-family: 'Nunito', sans-serif;
+    font-size: 14px;
+    line-height: 1.8;
+    color: #817b6b;
+}
+
+/* BOTOL UTAMA */
+
+.bottle-wrapper {
+    position: relative;
+    width: 230px;
+    height: 310px;
+    margin: 45px auto 25px;
+    transform-origin: center bottom;
+    animation: bottleWobble 3s ease-in-out infinite;
+}
+
+/* TUTUP GABUS */
+
+.bottle-cork {
+    position: absolute;
+    top: 5px;
+    left: 88px;
+    width: 54px;
+    height: 43px;
+    background: linear-gradient(
+        90deg,
+        #b77e50,
+        #e2b184,
+        #c18b5e
+    );
+    border: 2px solid #a8754e;
+    border-radius: 12px 12px 7px 7px;
+    z-index: 5;
+}
+
+/* LEHER DAN MULUT BOTOL */
+
+.bottle-neck {
+    position: absolute;
+    top: 40px;
+    left: 78px;
+    width: 74px;
+    height: 45px;
+    background: rgba(255,255,255,0.35);
+    border: 5px solid rgba(183,153,125,0.45);
+    z-index: 2;
+}
+
+.bottle-rim {
+    position: absolute;
+    top: 72px;
+    left: 67px;
+    width: 96px;
+    height: 19px;
+    border: 5px solid #d9c5ad;
+    background: rgba(255,255,255,0.5);
+    border-radius: 50%;
+    z-index: 4;
+}
+
+/* BADAN BOTOL BULAT */
+
+.bottle-glass {
+    position: absolute;
+    top: 78px;
+    left: 18px;
+    width: 194px;
+    height: 218px;
+
+    border: 6px solid rgba(190,158,130,0.55);
+    border-radius: 48% 48% 35% 35% / 30% 30% 20% 20%;
+
+    background: rgba(255,255,255,0.38);
+
+    box-shadow:
+        inset 7px 0 13px rgba(255,255,255,0.8),
+        inset -5px 0 12px rgba(190,158,130,0.12),
+        3px 5px 10px rgba(100,80,60,0.08);
+
+    overflow: hidden;
+    z-index: 3;
+}
+
+/* PANTULAN CAHAYA KACA */
+
+.bottle-shine {
+    position: absolute;
+    top: 25px;
+    left: 17px;
+    width: 17px;
+    height: 95px;
+    background: rgba(255,255,255,0.7);
+    border-radius: 50%;
+    transform: rotate(8deg);
+}
+
+/* KERTAS KOTAK WARNA-WARNI */
+
+.bottle-notes {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    width: 145px;
+    height: 115px;
+    transform: translateX(-50%);
+}
+
+.paper {
+    display: block;
+    position: absolute;
+    width: 25px;
+    height: 25px;
+    border: 1px solid rgba(120,100,80,0.12);
+    border-radius: 2px;
+    box-shadow: 1px 2px 3px rgba(0,0,0,0.08);
+    z-index: 2;
+}
+
+.p1 {
+    background: #f5c7b8;
+    left: 8px;
+    bottom: 10px;
+    transform: rotate(-15deg);
+}
+
+.p2 {
+    background: #f4dfa5;
+    left: 38px;
+    bottom: 5px;
+    transform: rotate(12deg);
+}
+
+.p3 {
+    background: #c3d0b2;
+    left: 68px;
+    bottom: 12px;
+    transform: rotate(-8deg);
+}
+
+.p4 {
+    background: #d7c5e5;
+    left: 98px;
+    bottom: 8px;
+    transform: rotate(16deg);
+}
+
+.p5 {
+    background: #f7d2a5;
+    left: 20px;
+    bottom: 43px;
+    transform: rotate(10deg);
+}
+
+.p6 {
+    background: #bcd7d4;
+    left: 52px;
+    bottom: 40px;
+    transform: rotate(-12deg);
+}
+
+.p7 {
+    background: #e9bdc9;
+    left: 83px;
+    bottom: 45px;
+    transform: rotate(8deg);
+}
+
+.p8 {
+    background: #f3e5b9;
+    left: 110px;
+    bottom: 39px;
+    transform: rotate(-15deg);
+}
+
+.p9 {
+    background: #d2cba9;
+    left: 42px;
+    bottom: 75px;
+    transform: rotate(-5deg);
+}
+
+.p10 {
+    background: #efbda7;
+    left: 75px;
+    bottom: 73px;
+    transform: rotate(13deg);
+}
+
+/* ANIMASI BOTOL */
+
+@keyframes bottleWobble {
+    0%, 100% {
+        transform: rotate(-3deg) translateY(0);
+    }
+
+    50% {
+        transform: rotate(3deg) translateY(-7px);
+    }
+}
+
+/* TOMBOL SENSOR */
+
+#enableMotion {
+    margin-top: 5px;
+    padding: 10px 20px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 12px;
+}
+
+/* PETUNJUK */
+
+.bottle-hint {
+    margin-top: 15px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 12px;
+    color: #9b7562;
+}
+
+/* TEMPAT PESAN YANG KELUAR */
+
+.note-container {
+    max-width: 420px;
+    margin: 25px auto;
+}
+
+.note-card {
+    padding: 30px 25px;
+    background: #fffdf5;
+    border: 1px solid #e8dfcb;
+    box-shadow: 0 10px 25px #665d4920;
+    border-radius: 5px;
+
+    color: #625d50;
+    font-family: 'Nunito', sans-serif;
+    line-height: 1.8;
+
+    animation: paperAppear 0.8s ease both;
+}
+
+/* RESPONSIVE HP */
+
+@media (max-width: 600px) {
+    .bottle-page {
+        padding: 40px 18px;
+    }
+
+    .bottle-content h2 {
+        font-size: 38px;
+    }
+
+    .bottle-wrapper {
+        margin-top: 35px;
+    }
+}
+
+/* TRANSISI DARI HALAMAN AMPLOP */
+.opening {
+    transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+.opening.hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+#enableMotion {
+    display: block;
+    padding: 8px 17px;
+    margin: 18px auto 10px;
+
+    border: 1px solid #d8cbb8;
+    border-radius: 30px;
+
+    background: #f5efe5;
+    color: #806d58;
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#enableMotion:hover {
+    background: #eee3d3;
+    transform: translateY(-2px);
+}
+
+#enableMotion:active {
+    transform: scale(0.96);
+}
+
+#enableMotion {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+}
+
+.bottle-hint {
+    font-family: 'Nunito', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    color: #9b8974;
+}
+
+.note-message {
+    background: #f5efe5;
+    color: #806d58;
+    padding: 18px 22px;
+    margin: 12px auto;
+    max-width: 280px;
+    border-radius: 8px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(80, 65, 45, 0.08);
+    animation: noteAppear 0.5s ease;
+}
+
+@keyframes noteAppear {
+    from {
+        opacity: 0;
+        transform: translateY(15px) rotate(-3deg);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) rotate(0);
+    }
+}
+
+/* POP UP NOTES */
+/* LITTLE LOVE NOTE POPUP */
+
+.note-popup {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+    background: transparent;
+    backdrop-filter: none;
+
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.35s ease, visibility 0.35s;
+}
+
+.note-popup.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.note-paper {
+    position: relative;
+    width: 100%;
+    max-width: 285px;
+    min-height: 210px;
+
+    padding: 42px 27px 25px;
+
+    background: #fffaf1;
+    border: 1px solid #eadfce;
+    border-radius: 12px 12px 18px 12px;
+
+    text-align: center;
+    box-shadow:
+        0 20px 50px rgba(45, 35, 25, 0.16),
+        0 3px 8px rgba(45, 35, 25, 0.06);
+
+    transform: translateY(35px) scale(0.8) rotate(-5deg);
+    opacity: 0;
+}
+
+.note-popup.active .note-paper {
+    animation: paperPop 0.65s cubic-bezier(.18,.89,.32,1.28) forwards;
+}
+
+.note-paper::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 65px;
+    height: 5px;
+
+    background: #d7bda0;
+    border-radius: 0 0 8px 8px;
+}
+
+.note-decoration {
+    display: block;
+    margin-bottom: 18px;
+
+    color: #bd9279;
+    font-size: 23px;
+
+    animation: heartBeat 1.8s ease-in-out infinite;
+}
+
+.note-paper p {
+    font-family: 'Dancing Script', cursive;
+    color: #75634f;
+    font-size: 19px;
+    line-height: 1.6;
+    font-weight: 600;
+}
+
+.note-number {
+    display: inline-block;
+    margin-top: 22px;
+
+    color: #b3a18b;
+    font-family: 'Nunito', sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.close-note {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+
+    width: auto;
+    height: auto;
+    padding: 0;
+
+    border: none;
+    outline: none;
+    background: transparent;
+    box-shadow: none;
+
+    color: #b5a18b;
+    font-family: 'Nunito', sans-serif;
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 1;
+
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.close-note:hover {
+    background: transparent;
+    color: #806d58;
+    transform: rotate(90deg);
+}
+
+/* ANIMASI KERTAS */
+
+@keyframes paperPop {
+    0% {
+        opacity: 0;
+        transform: translateY(35px) scale(0.8) rotate(-5deg);
+    }
+
+    65% {
+        opacity: 1;
+        transform: translateY(-6px) scale(1.04) rotate(2deg);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1) rotate(-1deg);
+    }
+}
+
+@keyframes heartBeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.18);
+    }
+}
+
+@keyframes paperClose {
+    from {
+        opacity: 1;
+        transform: translateY(0) scale(1) rotate(-1deg);
+    }
+
+    to {
+        opacity: 0;
+        transform: translateY(15px) scale(0.85) rotate(5deg);
+    }
+}
+
+/* ANIMASI SHAKE BOTOL */
+
+.bottle-wrapper.shaking {
+    animation: bottleShake 0.6s ease;
+}
+
+.bottle-wrapper.shaking .paper {
+    animation-duration: 0.6s;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: 1;
+}
+
+@keyframes bottleShake {
+    0%, 100% { transform: rotate(0deg); }
+    15% { transform: rotate(-8deg); }
+    30% { transform: rotate(8deg); }
+    45% { transform: rotate(-7deg); }
+    60% { transform: rotate(6deg); }
+    75% { transform: rotate(-3deg); }
+}
+
+.bottle-wrapper.shaking .p1 { animation-name: paper1; }
+.bottle-wrapper.shaking .p2 { animation-name: paper2; }
+.bottle-wrapper.shaking .p3 { animation-name: paper3; }
+.bottle-wrapper.shaking .p4 { animation-name: paper4; }
+.bottle-wrapper.shaking .p5 { animation-name: paper5; }
+.bottle-wrapper.shaking .p6 { animation-name: paper6; }
+.bottle-wrapper.shaking .p7 { animation-name: paper7; }
+.bottle-wrapper.shaking .p8 { animation-name: paper8; }
+.bottle-wrapper.shaking .p9 { animation-name: paper9; }
+.bottle-wrapper.shaking .p10 { animation-name: paper10; }
+
+@keyframes paper1 {
+    30% { translate: 8px -8px; }
+    60% { translate: -5px 5px; }
+}
+
+@keyframes paper2 {
+    30% { translate: -8px -6px; }
+    60% { translate: 7px 5px; }
+}
+
+@keyframes paper3 {
+    30% { translate: 6px 8px; }
+    60% { translate: -8px -5px; }
+}
+
+@keyframes paper4 {
+    30% { translate: -7px -8px; }
+    60% { translate: 8px 6px; }
+}
+
+@keyframes paper5 {
+    30% { translate: 9px 5px; }
+    60% { translate: -7px -7px; }
+}
+
+@keyframes paper6 {
+    30% { translate: -8px 7px; }
+    60% { translate: 7px -6px; }
+}
+
+@keyframes paper7 {
+    30% { translate: 7px -8px; }
+    60% { translate: -8px 7px; }
+}
+
+@keyframes paper8 {
+    30% { translate: -7px 8px; }
+    60% { translate: 8px -6px; }
+}
+
+@keyframes paper9 {
+    30% { translate: 8px -6px; }
+    60% { translate: -7px 8px; }
+}
+
+@keyframes paper10 {
+    30% { translate: -8px -7px; }
+    60% { translate: 7px 8px; }
+}
+
+.back-icon {
+    position: absolute;
+    top: 25px;
+    left: 25px;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border: 1px solid #c8bda9;
+    border-radius: 50%;
+    background: transparent;
+    color: #75634f;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 10;
+}
+
+.back-icon svg {
+    width: 20px;
+    height: 20px;
+    display: block;
+}
+
+.back-icon:hover {
+    background: #e8dfd0;
+}
+
+@media (max-width: 600px) {
+    .back-icon {
+        top: 18px;
+        left: 18px;
+        width: 34px;
+        height: 34px;
+    }
+}
+
+
+/* =========================
+   SECTION 4 - LITTLE THINGS
+========================= */
+
+#nextPage {
+    display: none;
+    width: 100%;
+    min-height: 100vh;
+    padding: 80px 24px;
+    background: #f5f1e8;
+    box-sizing: border-box;
+}
+
+#nextPage.show {
+    display: block;
+}
+
+#nextPage .random-content {
+    width: 100%;
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+/* HEADER */
+
+#nextPage .section-header {
+    text-align: center;
+    margin-bottom: 65px;
+}
+
+#nextPage .section-subtitle {
+    font-family: 'Nunito', sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #968a78;
+    margin-bottom: 12px;
+}
+
+#nextPage .section-header h2 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 48px;
+    font-weight: 500;
+    color: #75634f;
+    margin-bottom: 12px;
+}
+
+#nextPage .section-description {
+    font-family: 'Nunito', sans-serif;
+    font-size: 13px;
+    line-height: 1.8;
+    color: #8c806d;
+}
+
+/* GENERAL SECTION */
+
+#nextPage .random-section {
+    width: 100%;
+    margin-bottom: 65px;
+}
+
+#nextPage .section-heading {
+    margin-bottom: 22px;
+}
+
+#nextPage .section-heading h3 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 30px;
+    font-weight: 500;
+    color: #75634f;
+    margin-bottom: 7px;
+}
+
+#nextPage .section-heading p {
+    font-family: 'Nunito', sans-serif;
+    font-size: 12px;
+    line-height: 1.7;
+    color: #968a78;
+}
+
+/* PHOTO GALLERY */
+
+#nextPage .photo-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+#nextPage .photo-card {
+    min-width: 0;
+    padding: 10px 10px 15px;
+    background: #fffdf8;
+    box-shadow: 0 4px 15px rgba(85, 70, 48, 0.08);
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+}
+
+#nextPage .photo-card:nth-child(odd) {
+    transform: rotate(-1deg);
+}
+
+#nextPage .photo-card:nth-child(even) {
+    transform: rotate(1deg);
+}
+
+#nextPage .photo-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+#nextPage .photo-card p {
+    margin-top: auto;
+    padding-top: 13px;
+    align-self: flex-end;
+    text-align: right;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 12px !important;
+    font-weight: 500;
+    color: #81735f;
+}
+
+/* MAP */
+
+#nextPage .map-container {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #e8e3d7;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+/* PLAYLIST */
+
+#nextPage .song-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#nextPage .song-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 17px 20px;
+    background: #eeeadf;
+    border-radius: 9px;
+}
+
+#nextPage .song-number {
+    font-family: 'Nunito', sans-serif;
+    font-size: 12px;
+    color: #a39781;
+}
+
+#nextPage .song-info {
+    flex: 1;
+    min-width: 0;
+}
+
+#nextPage .song-info h4 {
+    font-family: 'Nunito', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: #75634f;
+}
+
+#nextPage .song-info p {
+    font-family: 'Nunito', sans-serif;
+    font-size: 11px;
+    color: #9a8e7c;
+    margin-top: 3px;
+}
+
+#nextPage .song-card a {
+    flex-shrink: 0;
+    font-family: 'Nunito', sans-serif;
+    font-size: 11px;
+    color: #81735f;
+    text-decoration: none;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    #nextPage {
+        padding: 65px 18px 40px;
+    }
+
+    #nextPage .section-header {
+        margin-bottom: 45px;
+    }
+
+    #nextPage .section-header h2 {
+        font-size: 40px;
+    }
+
+    #nextPage .random-section {
+        margin-bottom: 45px;
+    }
+
+    #nextPage .photo-gallery {
+        gap: 14px;
+    }
+
+    #nextPage .photo-card {
+        padding: 7px 7px 12px;
+    }
+
+    #nextPage .photo-card img {
+        aspect-ratio: 3 / 4;
+    }
+
+    #nextPage .photo-card p {
+        font-size: 14px;
+    }
+
+    #nextPage .map-container {
+        aspect-ratio: 4 / 3;
+    }
+
+    #nextPage .song-card {
+        padding: 14px 12px;
+        gap: 10px;
+    }
+}
+
+
+/* FIX POSISI SECTION 4 */
+
+body:has(#nextPage.show) {
+    display: block;
+}
+
+#nextPage.show {
+    display: block;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    min-height: 100vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+#nextPage .random-content {
+    display: block;
+    width: 100%;
+    max-width: 850px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Mencegah halaman awal muncul saat memuat halaman terakhir */
+.opening {
+    display: flex;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.opening.hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+body.restore-page #letterPage,
+body.restore-page #bottlePage,
+body.restore-page #nextPage {
+    display: none;
+}
+
+.back-button {
+    position: absolute;
+    top: 25px;
+    left: 25px;
+    padding: 9px 18px;
+    background: transparent;
+    border: 1px solid #8b8b70;
+    border-radius: 20px;
+    color: #45483b;
+    font-family: 'Nunito', sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.3s ease;
+    z-index: 10;
+}
+
+.back-button:hover {
+    background: #45483b;
+    color: #f5f1e8;
+}
+
+.photo-card video {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+    border-radius: 8px;
+}
+
+/* MAP SECTION */
+#memoryMap {
+    width: 85%;
+    height: 350px;
+    margin: 0 auto;
+    display: block;
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    z-index: 1;
+}
+
+@media (max-width: 600px) {
+    #memoryMap {
+        width: 100%;
+        height: 280px;
+    }
+}
+
+.custom-map-marker {
+    width: 38px;
+    height: 38px;
+    border: 2px solid #fffdf8;
+    border-radius: 50%;
+    overflow: hidden;
+    box-sizing: border-box;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    background: #fffdf8;
+}
+
+.custom-map-marker img {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 50%;
+}
+
+#songPlayer {
+    width: 100%;
+    margin-top: 15px;
+    display: none;
+}
+
+#songPlayer.show {
+    display: block;
+}
+
+#songPlayer iframe {
+    width: 100%;
+    height: 80px;
+    border: none;
+    border-radius: 10px;
+}
+
+.song-card {
+    display: grid;
+    grid-template-columns: 65px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+}
+
+.song-number {
+    grid-column: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    width: 65px;
+    min-width: 65px;
+    color: #81735f;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.music-icon {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e8e5d8;
+    border-radius: 50%;
+    font-size: 25px;
+    line-height: 1;
+    color: #65694e;
+    transform: translateX(15px);
+}
+
+.song-info {
+    grid-column: 2;
+    min-width: 0;
+}
+
+.song-info h4 {
+    font-size: 14px;
+    line-height: 1.4;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.song-info p {
+    font-size: 12px;
+}
+
+.play-song {
+    grid-column: 3;
+    border: none;
+    background: #e8e5d8;
+    color: #555744;
+    padding: 8px 14px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+
+    .song-card {
+        display: grid;
+        grid-template-columns: 65px minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .song-number {
+        grid-column: 1;
+        width: 65px;
+        min-width: 65px;
+    }
+
+    .music-icon {
+        width: 38px;
+        height: 38px;
+        font-size: 25px;
+        transform: translateX(15px);
+    }
+
+    .song-info {
+        grid-column: 2;
+        min-width: 0;
+    }
+
+    .song-info h4 {
+        font-size: 13px;
+        line-height: 1.4;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .song-info p {
+        font-size: 11px;
+    }
+
+    .play-song {
+        grid-column: 3;
+        justify-self: end;
+        padding: 7px 10px;
+        font-size: 11px;
+        white-space: nowrap;
+    }
+}
+
+.playlist-next {
+    text-align: center;
+    margin: 45px auto 20px;
+}
+
+.playlist-next p {
+    font-size: 13px;
+    color: #8d8178;
+    margin-bottom: 12px;
+}
+
+.playlist-next {
+    text-align: center;
+    margin: 30px auto 15px;
+}
+
+.playlist-next p {
+    font-size: 11px;
+    color: #8d8178;
+    margin-bottom: 10px;
+}
+
+.playlist-next button {
+    background: #e8d8c9;
+    color: #655448;
+    border: 1px solid #d8c3b0;
+    border-radius: 20px;
+    padding: 8px 15px;
+    font-family: inherit;
+    font-size: 11px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.playlist-next button span {
+    margin-left: 5px;
+}
+
+.playlist-next button:hover {
+    background: #ddc7b5;
+    transform: translateY(-2px);
+}
+
+.playlist-next button:hover span {
+    margin-left: 13px;
+}
+
+/* SECTION 5 - FINAL VIDEO */
+.video-section {
+    display: none;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    min-height: 100vh;
+    overflow-y: auto;
+    background: #f5f1e8;
+    padding: 80px 20px;
+    box-sizing: border-box;
+}
+
+.video-section.show {
+    display: block;
+}
+
+.video-content {
+    width: 100%;
+    max-width: 750px;
+    margin: 50px auto;
+    text-align: center;
+}
+
+.video-content h2 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 38px;
+    color: #75634f;
+    margin: 12px 0;
+}
+
+.video-content p {
+    color: #8d806e;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 13px;
+}
+
+#finalVideo {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: none;
+    margin: 30px 0 0;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    object-fit: contain;
+    background: transparent;
+}
+
+/* =========================
+   ANIMASI SECTION 4
+========================= */
+
+#nextPage.show .section-header {
+    animation: fadeUp 0.9s ease both;
+}
+
+#nextPage.show .random-section {
+    animation: fadeUp 0.8s ease both;
+}
+
+/* FOTO */
+#nextPage.show .photo-card {
+    animation: fadeUp 0.8s ease both;
+}
+
+#nextPage.show .photo-card:nth-child(1) {
+    animation-delay: 0.15s;
+}
+
+#nextPage.show .photo-card:nth-child(2) {
+    animation-delay: 0.3s;
+}
+
+#nextPage.show .photo-card:nth-child(3) {
+    animation-delay: 0.45s;
+}
+
+#nextPage.show .photo-card:nth-child(4) {
+    animation-delay: 0.6s;
+}
+
+/* HOVER FOTO */
+#nextPage .photo-card {
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+#nextPage .photo-card:hover {
+    transform: translateY(-8px) rotate(1deg);
+    box-shadow: 0 12px 25px rgba(80, 70, 50, 0.12);
+}
+
+/* PETA */
+#nextPage.show .map-container {
+    animation: fadeUp 1s ease 0.3s both;
+}
+
+/* PLAYLIST */
+#nextPage.show .song-card {
+    animation: fadeUp 0.7s ease both;
+}
+
+#nextPage.show .song-card:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+#nextPage.show .song-card:nth-child(2) {
+    animation-delay: 0.25s;
+}
+
+#nextPage.show .song-card:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+/* HOVER LAGU */
+#nextPage .song-card {
+    transition: transform 0.3s ease, background 0.3s ease;
+}
+
+#nextPage .song-card:hover {
+    transform: translateX(5px);
+    background: #e9e4d7;
+}
+
+/* ANIMASI DASAR */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* HP: MATIKAN HOVER */
+@media (hover: none) {
+    #nextPage .photo-card:hover,
+    #nextPage .song-card:hover {
+        transform: none;
+    }
+}
+
+/* AKSESIBILITAS */
+@media (prefers-reduced-motion: reduce) {
+    #nextPage *,
+    #nextPage *::before,
+    #nextPage *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+#goToVideo {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+#goToVideo:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 18px rgba(80, 70, 50, 0.15);
+}
+
+#goToVideo span {
+    display: inline-block;
+    transition: transform 0.3s ease;
+}
+
+#goToVideo:hover span {
+    transform: translateX(5px);
+}
+
+/* FONT POP-UP SECTION 3 */
+#notePopup .note-paper {
+    font-family: 'Nunito', sans-serif;
+}
+
+#notePopup #noteText {
+    font-family: 'Nunito', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.8;
+    color: #756b5b;
+}
+
+#notePopup #noteNumber {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+}
+
+/* Samakan posisi dan ukuran video dengan foto */
+#nextPage .photo-card img,
+#nextPage .photo-card video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    height: auto;
+    object-fit: cover;
+    transform: none;
+    border-radius: 0;
+}
+
+/* Tampilan HP */
+@media (max-width: 600px) {
+    #nextPage .photo-card img,
+    #nextPage .photo-card video {
+        aspect-ratio: 3 / 4;
+    }
+}
