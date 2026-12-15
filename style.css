@@ -2210,3 +2210,38 @@ body.restore-page #nextPage {
         box-sizing: border-box;
     }
 }
+
+/* FIX TOMBOL SEE MORE DI HP */
+@media (max-width: 600px) {
+
+    .next-button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        position: relative;
+        z-index: 20;
+
+        width: fit-content;
+        min-height: 40px;
+
+        margin: 30px 0 15px auto;
+        padding: 10px 18px;
+
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+
+        font-size: 12px;
+        touch-action: manipulation;
+    }
+
+    .letter-content .next-button {
+        margin-left: auto;
+    }
+
+    .bottle-content .next-button {
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
